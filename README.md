@@ -1,5 +1,7 @@
 # PinUp
 
+[![CI](https://github.com/TheoCerveraLede/PinUp/actions/workflows/ci.yml/badge.svg)](https://github.com/TheoCerveraLede/PinUp/actions/workflows/ci.yml)
+
 **PinUp** es una aplicación minimalista, de código abierto y colaborativa de notas adhesivas (*post-its* flotantes) pensada especialmente para **KDE Plasma 6** (Wayland y X11) y distribuida para llegar a **KDE Discover** vía Flathub.
 
 Su filosofía es la simplicidad extrema: pequeños recuadros de colores que flotan sobre el escritorio sin molestar a las ventanas que tienen detrás y que guardan cada nota en archivos `.txt` planos y legibles.

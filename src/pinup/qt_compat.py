@@ -13,8 +13,7 @@ except ImportError:  # pragma: no cover - fallback when only PyQt6 is installed
         Signal = QtCore.pyqtSignal
     except ImportError as exc:  # pragma: no cover
         raise ImportError(
-            "PinUp GUI requires PySide6 or PyQt6. "
-            "Install it with: pip install PySide6"
+            "PinUp GUI requires PySide6 or PyQt6. Install it with: pip install PySide6"
         ) from exc
 
 __all__ = ["QT_BINDING", "QtCore", "QtGui", "QtWidgets", "Signal"]

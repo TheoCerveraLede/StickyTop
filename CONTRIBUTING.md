@@ -27,10 +27,15 @@ PinUp/
 2. **Notas legibles para humanos:** el contenido siempre vive en archivos `.txt` UTF-8 planos.
 3. **Cambios pequeños y probados:** toda lógica no gráfica debe incluir pruebas en `tests/`.
 
-## Ejecutar pruebas localmente
+## Ejecutar pruebas y linter localmente
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+# Linter y formato (requiere instalar dev: pip install -e ".[dev]")
+ruff check src tests
+ruff format --check src tests
+
+# Pruebas unitarias (incluyendo Qt6 en modo headless si PySide6/PyQt6 está instalado)
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 ## Buenas ideas para un primer Pull Request

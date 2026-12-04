@@ -1,10 +1,10 @@
 """Main Qt6 application, system tray controller, and IPC bridge for PinUp."""
 
 import os
-from pathlib import Path
 import queue
 import sys
 import threading
+from pathlib import Path
 
 from . import APP_ID, APP_NAME
 from .colors import COLOR_ORDER, PALETTES
@@ -327,7 +327,9 @@ class PinUpApp:
         act_new.triggered.connect(lambda: self.create_and_show_note())
 
         any_visible = any(n.visible for n in notes)
-        act_toggle = self._tray_menu.addAction("Hide All Notes" if any_visible else "Show All Notes")
+        act_toggle = self._tray_menu.addAction(
+            "Hide All Notes" if any_visible else "Show All Notes"
+        )
         act_toggle.triggered.connect(self.toggle_all)
 
         hidden_notes = [n for n in notes if not n.visible]
@@ -338,7 +340,9 @@ class PinUpApp:
         else:
             for note in hidden_notes:
                 act = hidden_menu.addAction(f"[{note.id}] {note.preview(30)}")
-                act.triggered.connect(lambda _c=False, nid=note.id: self.show_note(nid, activate=True))
+                act.triggered.connect(
+                    lambda _c=False, nid=note.id: self.show_note(nid, activate=True)
+                )
 
         self._tray_menu.addSeparator()
 

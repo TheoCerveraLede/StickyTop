@@ -2,12 +2,11 @@
 
 import configparser
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
-from . import APP_ID
 from .config import _atomic_write_text
 
 KWIN_RULE_SECTION = "pinup-always-on-top"

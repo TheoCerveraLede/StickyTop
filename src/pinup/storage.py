@@ -1,11 +1,11 @@
 """Plain .txt note storage and JSON metadata persistence for PinUp."""
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import threading
 import uuid
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
 
 from .colors import clamp_font_size, normalize_color
 from .config import (
@@ -125,11 +125,7 @@ class NoteStore:
         notes = payload.get("notes", payload)
         if not isinstance(notes, dict):
             return {}
-        return {
-            str(k): v
-            for k, v in notes.items()
-            if isinstance(v, dict)
-        }
+        return {str(k): v for k, v in notes.items() if isinstance(v, dict)}
 
     def _save_raw_state(self, state: dict[str, dict]) -> None:
         payload = json.dumps({"version": 1, "notes": state}, indent=2, ensure_ascii=False) + "\n"
@@ -234,9 +230,7 @@ class NoteStore:
             if len(matches) == 1:
                 return matches[0]
             if len(matches) > 1:
-                raise NoteLookupError(
-                    f"Ambiguous note ID '{query}': matches {', '.join(matches)}"
-                )
+                raise NoteLookupError(f"Ambiguous note ID '{query}': matches {', '.join(matches)}")
             raise NoteLookupError(f"Note '{query}' not found.")
 
     def list_notes(self, visible_only: bool = False) -> list[Note]:

@@ -1,10 +1,10 @@
 """Command-line interface for PinUp sticky notes."""
 
 import argparse
-from dataclasses import asdict
 import json
-from pathlib import Path
 import sys
+from dataclasses import asdict
+from pathlib import Path
 
 from . import APP_NAME, __version__
 from .colors import COLOR_ORDER, MAX_FONT_SIZE, MIN_FONT_SIZE
@@ -140,7 +140,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_cfg = sub.add_parser("config", help="View or update default PinUp settings.")
     p_cfg.add_argument("--color", choices=COLOR_ORDER, help="Default color for new notes.")
     p_cfg.add_argument("--font-size", type=_font_size_type, help="Default font size (9-32).")
-    p_cfg.add_argument("--pinned", type=_parse_bool, help="Default always-on-top state (true/false).")
+    p_cfg.add_argument(
+        "--pinned", type=_parse_bool, help="Default always-on-top state (true/false)."
+    )
 
     # kwin-setup
     p_kwin = sub.add_parser(
@@ -273,13 +275,11 @@ def _cmd_edit(args: argparse.Namespace) -> int:
     elif args.unpin:
         pinned = False
 
-    if (
-        args.text is None
-        and args.color is None
-        and args.font_size is None
-        and pinned is None
-    ):
-        print("Nothing to update. Pass --text, --color, --font-size, --pin, or --unpin.", file=sys.stderr)
+    if args.text is None and args.color is None and args.font_size is None and pinned is None:
+        print(
+            "Nothing to update. Pass --text, --color, --font-size, --pin, or --unpin.",
+            file=sys.stderr,
+        )
         return 2
 
     if is_daemon_running():
@@ -385,7 +385,11 @@ def _cmd_config(args: argparse.Namespace) -> int:
 def _cmd_kwin_setup(args: argparse.Namespace) -> int:
     if args.apply:
         path, reconfigured = install_kwin_rule()
-        status = "and KWin reconfigured" if reconfigured else "(run KWin reconfigure or re-login if needed)"
+        status = (
+            "and KWin reconfigured"
+            if reconfigured
+            else "(run KWin reconfigure or re-login if needed)"
+        )
         print(f"Installed PinUp KWin rule in {path} {status}.")
         return 0
 

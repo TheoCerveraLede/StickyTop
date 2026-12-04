@@ -1,10 +1,10 @@
 """Tests for PinUp Unix domain socket IPC server and client."""
 
-from pathlib import Path
 import shutil
 import socket
 import tempfile
 import unittest
+from pathlib import Path
 
 from pinup.ipc import IPCServer, is_daemon_running, send_command
 

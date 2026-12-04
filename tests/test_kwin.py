@@ -1,10 +1,10 @@
 """Tests for KDE Plasma 6 KWin rule generation, idempotent editing, and D-Bus scripting."""
 
 import os
-from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from pinup.kwin import (
@@ -88,7 +88,10 @@ class KWinRuleTests(unittest.TestCase):
                 {"XDG_CURRENT_DESKTOP": "KDE", "XDG_SESSION_TYPE": "wayland"},
                 clear=False,
             ),
-            patch("pinup.kwin.shutil.which", side_effect=lambda name: "/usr/bin/qdbus6" if name == "qdbus6" else None),
+            patch(
+                "pinup.kwin.shutil.which",
+                side_effect=lambda name: "/usr/bin/qdbus6" if name == "qdbus6" else None,
+            ),
             patch("pinup.kwin.subprocess.run", side_effect=fake_run),
         ):
             ok = apply_keep_above_dbus(keep_above=True, note_id="abcd1234")

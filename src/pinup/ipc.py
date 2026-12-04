@@ -1,11 +1,11 @@
 """Unix domain socket IPC for live communication between PinUp CLI and GUI."""
 
-from collections.abc import Callable
 import json
 import os
-from pathlib import Path
 import socket
 import threading
+from collections.abc import Callable
+from pathlib import Path
 
 
 def get_socket_path() -> Path:

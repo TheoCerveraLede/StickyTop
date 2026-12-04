@@ -1,8 +1,8 @@
 """Tests for PinUp plain .txt note storage and state.json metadata."""
 
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from pinup.config import AppConfig
 from pinup.storage import NoteLookupError, NoteStore

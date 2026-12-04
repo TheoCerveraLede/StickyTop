@@ -31,6 +31,11 @@ dependencies = [
     "PySide6>=6.6",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8",
+]
+
 [project.scripts]
 pinup = "pinup.cli:main"
 
@@ -44,3 +49,10 @@ where = ["src"]
 "share/applications" = ["data/io.github.theocerveralede.PinUp.desktop"]
 "share/metainfo" = ["data/io.github.theocerveralede.PinUp.metainfo.xml"]
 "share/icons/hicolor/scalable/apps" = ["data/icons/io.github.theocerveralede.PinUp.svg"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

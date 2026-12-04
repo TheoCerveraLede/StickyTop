@@ -1,10 +1,10 @@
 """XDG-compliant user configuration management for PinUp."""
 
-from dataclasses import asdict, dataclass
 import json
 import os
-from pathlib import Path
 import tempfile
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 from .colors import DEFAULT_COLOR, DEFAULT_FONT_SIZE, clamp_font_size, normalize_color
 

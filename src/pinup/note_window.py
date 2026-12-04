@@ -84,7 +84,9 @@ class _DragBar(QtWidgets.QFrame):
     def mousePressEvent(self, event: QtGui.QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
             win_pos = self._note_window.mapFromGlobal(event.globalPosition().toPoint())
-            if hit_test_resize_edges(win_pos, self._note_window.width(), self._note_window.height()):
+            if hit_test_resize_edges(
+                win_pos, self._note_window.width(), self._note_window.height()
+            ):
                 super().mousePressEvent(event)
                 return
             self._note_window.ensure_interactive_focus()
@@ -388,7 +390,9 @@ class StickyNoteWindow(QtWidgets.QWidget):
             if event.button() == Qt.MouseButton.LeftButton:
                 if self._begin_edge_resize(event.globalPosition().toPoint()):
                     return True
-        elif etype == QtCore.QEvent.Type.MouseButtonRelease and isinstance(event, QtGui.QMouseEvent):
+        elif etype == QtCore.QEvent.Type.MouseButtonRelease and isinstance(
+            event, QtGui.QMouseEvent
+        ):
             if self._resize_edges and event.button() == Qt.MouseButton.LeftButton:
                 self._resize_edges = Qt.Edge(0)
                 return True
@@ -613,8 +617,7 @@ class StickyNoteWindow(QtWidgets.QWidget):
                 self,
                 "Delete Note",
                 "Delete this sticky note permanently?",
-                QtWidgets.QMessageBox.StandardButton.Yes
-                | QtWidgets.QMessageBox.StandardButton.No,
+                QtWidgets.QMessageBox.StandardButton.Yes | QtWidgets.QMessageBox.StandardButton.No,
                 QtWidgets.QMessageBox.StandardButton.No,
             )
             if reply != QtWidgets.QMessageBox.StandardButton.Yes:
