@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinup"
+version = "0.1.0"
+description = "Minimalist, open-source floating post-it sticky notes for KDE Plasma and Linux"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "theocerveralede" }
+]
+keywords = ["kde", "plasma", "sticky-notes", "post-it", "qt6", "wayland"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment :: K Desktop Environment (KDE)",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "PySide6>=6.6",
+]
+
+[project.scripts]
+pinup = "pinup.cli:main"
+
+[project.gui-scripts]
+pinup-gui = "pinup.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["data/io.github.theocerveralede.PinUp.desktop"]
+"share/metainfo" = ["data/io.github.theocerveralede.PinUp.metainfo.xml"]
+"share/icons/hicolor/scalable/apps" = ["data/icons/io.github.theocerveralede.PinUp.svg"]

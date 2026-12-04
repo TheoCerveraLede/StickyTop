@@ -1,0 +1,45 @@
+{
+  "id": "io.github.theocerveralede.PinUp",
+  "runtime": "org.kde.Platform",
+  "runtime-version": "6.11",
+  "sdk": "org.kde.Sdk",
+  "base": "io.qt.PySide.BaseApp",
+  "base-version": "6.11",
+  "command": "pinup",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=fallback-x11",
+    "--socket=wayland",
+    "--device=dri",
+    "--talk-name=org.kde.KWin",
+    "--talk-name=org.kde.StatusNotifierWatcher",
+    "--filesystem=xdg-documents"
+  ],
+  "build-options": {
+    "env": {
+      "BASEAPP_REMOVE_WEBENGINE": "1",
+      "BASEAPP_DISABLE_NUMPY": "1"
+    }
+  },
+  "modules": [
+    {
+      "name": "pinup",
+      "buildsystem": "simple",
+      "build-commands": [
+        "pip3 install --no-build-isolation --no-deps --prefix=/app .",
+        "install -Dm644 data/io.github.theocerveralede.PinUp.desktop /app/share/applications/io.github.theocerveralede.PinUp.desktop",
+        "install -Dm644 data/io.github.theocerveralede.PinUp.metainfo.xml /app/share/metainfo/io.github.theocerveralede.PinUp.metainfo.xml",
+        "install -Dm644 data/icons/io.github.theocerveralede.PinUp.svg /app/share/icons/hicolor/scalable/apps/io.github.theocerveralede.PinUp.svg"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ],
+  "cleanup-commands": [
+    "/app/cleanup-BaseApp.sh"
+  ]
+}

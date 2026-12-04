@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <!-- Sticky note body with folded bottom-right corner -->
+  <path d="M 20 22 H 108 A 6 6 0 0 1 114 28 V 90 L 90 114 H 20 A 6 6 0 0 1 14 108 V 28 A 6 6 0 0 1 20 22 Z"
+        fill="#FFF49C" stroke="#DFC84A" stroke-width="3" filter="url(#shadow)"/>
+  <!-- Header strip -->
+  <path d="M 20 23.5 H 108 A 4.5 4.5 0 0 1 112.5 28 V 40 H 15.5 V 28 A 4.5 4.5 0 0 1 20 23.5 Z"
+        fill="#F5E26B"/>
+  <line x1="15.5" y1="40" x2="112.5" y2="40" stroke="#DFC84A" stroke-width="2"/>
+  <!-- Folded corner -->
+  <path d="M 90 114 V 94 A 4 4 0 0 1 94 90 H 114 Z"
+        fill="#EDE074" stroke="#DFC84A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Handwritten note lines -->
+  <line x1="28" y1="56" x2="96" y2="56" stroke="#6E6327" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <line x1="28" y1="71" x2="88" y2="71" stroke="#6E6327" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <line x1="28" y1="86" x2="72" y2="86" stroke="#6E6327" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <!-- Red pushpin -->
+  <circle cx="64" cy="21" r="11" fill="#D94848" stroke="#9B2323" stroke-width="2.5"/>
+  <circle cx="60.5" cy="17.5" r="3" fill="#FF9A9A" opacity="0.8"/>
+</svg>

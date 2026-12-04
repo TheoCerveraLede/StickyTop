@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.theocerveralede.PinUp</id>
+  <name>PinUp</name>
+  <summary>Minimalist floating post-it sticky notes</summary>
+  <summary xml:lang="es">Notas adhesivas flotantes minimalistas tipo post-it</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.theocerveralede">
+    <name>theocerveralede</name>
+  </developer>
+  <description>
+    <p>
+      PinUp is a lightweight, open-source sticky notes app designed for KDE Plasma and Linux desktops.
+      Create clean floating post-it windows that stay above your workspace without interrupting windows behind them,
+      customize their color and font size, and store every note as a plain UTF-8 text file.
+    </p>
+    <p xml:lang="es">
+      PinUp es una aplicación ligera y de código abierto para tomar notas tipo post-it diseñada para KDE Plasma y Linux.
+      Crea recuadros flotantes que pueden mantenerse siempre encima sin molestar a las ventanas que tienen detrás,
+      elige entre 5 colores pastel, ajusta el tamaño de fuente y guarda cada nota en archivos .txt planos.
+    </p>
+    <ul>
+      <li>Floating frameless post-it windows with optional Always on Top pinning</li>
+      <li>Plain UTF-8 .txt note files stored cleanly on disk</li>
+      <li>5 pastel colors and adjustable font sizes</li>
+      <li>Full CLI and live IPC commands (new, list, show, hide, toggle, save, delete)</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.theocerveralede.PinUp.desktop</launchable>
+  <url type="homepage">https://github.com/theocerveralede/PinUp</url>
+  <url type="bugtracker">https://github.com/theocerveralede/PinUp/issues</url>
+  <categories>
+    <category>Utility</category>
+    <category>Qt</category>
+  </categories>
+  <provides>
+    <binary>pinup</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="0.1.0" date="2026-12-04">
+      <description>
+        <p>Initial release with floating Qt6 sticky notes, plain .txt storage, CLI/IPC commands, and Plasma 6 KWin rule setup.</p>
+      </description>
+    </release>
+  </releases>
+</component>
