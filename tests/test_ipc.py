@@ -31,9 +31,9 @@ class IPCTests(unittest.TestCase):
         server.start()
         try:
             self.assertTrue(is_daemon_running(self.sock_path))
-            resp = send_command({"cmd": "echo", "msg": "hola"}, sock_path=self.sock_path)
-            self.assertEqual(resp, {"ok": True, "msg": "hola"})
-            self.assertEqual(seen, [{"cmd": "echo", "msg": "hola"}])
+            resp = send_command({"cmd": "echo", "msg": "hello"}, sock_path=self.sock_path)
+            self.assertEqual(resp, {"ok": True, "msg": "hello"})
+            self.assertEqual(seen, [{"cmd": "echo", "msg": "hello"}])
         finally:
             server.stop()
 

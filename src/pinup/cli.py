@@ -21,7 +21,7 @@ from .storage import Note, NoteLookupError, NoteStore
 
 def _parse_bool(value: str) -> bool:
     normalized = value.strip().lower()
-    if normalized in {"1", "true", "yes", "on", "si", "sí"}:
+    if normalized in {"1", "true", "yes", "on"}:
         return True
     if normalized in {"0", "false", "no", "off"}:
         return False

@@ -1,45 +1,45 @@
-# Guía para colaborar en PinUp
+# Contributing to PinUp
 
-¡Gracias por tu interés en **PinUp**! Este proyecto busca mantenerse pequeño, claro y fácil de modificar.
+Thank you for your interest in **PinUp**! This project aims to stay small, clean, and easy to modify.
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 PinUp/
 ├── src/pinup/
-│   ├── colors.py       # Paletas de 5 colores y rangos/presets de fuente
-│   ├── config.py       # Configuración XDG (~/.config/pinup/config.json)
-│   ├── storage.py      # Persistencia en archivos .txt + state.json
-│   ├── ipc.py          # Servidor/cliente UNIX socket para comandos en vivo
-│   ├── kwin.py         # Reglas KWin para KDE Plasma 6 (Wayland/X11)
-│   ├── qt_compat.py    # Capa de compatibilidad PySide6 / PyQt6
-│   ├── note_window.py  # Widget de cada post-it flotante
-│   ├── app.py          # Bandeja del sistema, ciclo de vida e integración IPC
-│   └── cli.py          # Interfaz de comandos `pinup`
-├── data/               # .desktop, AppStream .metainfo.xml e icono SVG
-├── flatpak/            # Manifiesto Flatpak para Flathub / KDE Discover
-└── tests/              # Suite de pruebas unitarias (stdlib unittest)
+│   ├── colors.py       # 5 pastel palettes and font size ranges/presets
+│   ├── config.py       # XDG configuration (~/.config/pinup/config.json)
+│   ├── storage.py      # Plain .txt persistence + state.json metadata
+│   ├── ipc.py          # UNIX domain socket server/client for live commands
+│   ├── kwin.py         # KWin helpers for KDE Plasma 6 (Wayland/X11)
+│   ├── qt_compat.py    # PySide6 / PyQt6 compatibility layer
+│   ├── note_window.py  # Floating sticky-note widget
+│   ├── app.py          # System tray, window lifecycle, and IPC integration
+│   └── cli.py          # `pinup` CLI entry point
+├── data/               # .desktop entry, AppStream .metainfo.xml, and SVG icon
+├── flatpak/            # Flatpak manifest for Flathub / KDE Discover
+└── tests/              # Unit and offscreen Qt6 test suite (stdlib unittest)
 ```
 
-## Principios de diseño
+## Design Principles
 
-1. **Sin dependencias pesadas en el núcleo:** `colors.py`, `config.py`, `storage.py`, `ipc.py`, `kwin.py` y `cli.py` usan únicamente la biblioteca estándar de Python para que la CLI sea instantánea y fácil de testear sin entorno gráfico.
-2. **Notas legibles para humanos:** el contenido siempre vive en archivos `.txt` UTF-8 planos.
-3. **Cambios pequeños y probados:** toda lógica no gráfica debe incluir pruebas en `tests/`.
+1. **Zero heavy dependencies in the core:** `colors.py`, `config.py`, `storage.py`, `ipc.py`, `kwin.py`, and `cli.py` use only the Python standard library so the CLI stays fast and easy to test headlessly.
+2. **Human-readable notes:** Note bodies always live in plain UTF-8 `.txt` files.
+3. **Small, tested changes:** Non-GUI logic and window behavior should include tests under `tests/`.
 
-## Ejecutar pruebas y linter localmente
+## Running Checks Locally
 
 ```bash
-# Linter y formato (requiere instalar dev: pip install -e ".[dev]")
+# Lint and formatting (requires dev extras: pip install -e ".[dev]")
 ruff check src tests
 ruff format --check src tests
 
-# Pruebas unitarias (incluyendo Qt6 en modo headless si PySide6/PyQt6 está instalado)
+# Unit tests (including headless Qt6 tests when PySide6/PyQt6 is installed)
 QT_QPA_PLATFORM=offscreen PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-## Buenas ideas para un primer Pull Request
+## Good First PR Ideas
 
-- Mejorar accesibilidad o contraste de las paletas en [src/pinup/colors.py](src/pinup/colors.py).
-- Añadir tests adicionales o soporte para exportar todas las notas en lote.
-- Afinar el empaquetado Flatpak y las capturas de pantalla para Flathub / KDE Discover.
+- Improve color palette contrast or accessibility in [src/pinup/colors.py](src/pinup/colors.py).
+- Add unit tests or batch export support for all notes.
+- Refine Flatpak packaging and add screenshots for Flathub / KDE Discover.

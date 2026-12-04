@@ -28,8 +28,8 @@
     </ul>
   </description>
   <launchable type="desktop-id">io.github.theocerveralede.PinUp.desktop</launchable>
-  <url type="homepage">https://github.com/theocerveralede/PinUp</url>
-  <url type="bugtracker">https://github.com/theocerveralede/PinUp/issues</url>
+  <url type="homepage">https://github.com/TheoCerveraLede/PinUp</url>
+  <url type="bugtracker">https://github.com/TheoCerveraLede/PinUp/issues</url>
   <categories>
     <category>Utility</category>
     <category>Qt</category>
