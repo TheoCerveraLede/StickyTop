@@ -1,6 +1,5 @@
 """Floating frameless sticky-note window widget for PinUp."""
 
-import os
 from pathlib import Path
 
 from .colors import (
@@ -383,6 +382,7 @@ class StickyNoteWindow(QtWidgets.QWidget):
                 return True
             self._update_hover_cursor(watched, global_pos)
         elif etype == QtCore.QEvent.Type.MouseButtonPress and isinstance(event, QtGui.QMouseEvent):
+            self.ensure_interactive_focus()
             if event.button() == Qt.MouseButton.LeftButton:
                 if self._begin_edge_resize(event.globalPosition().toPoint()):
                     return True
@@ -396,14 +396,14 @@ class StickyNoteWindow(QtWidgets.QWidget):
         self._confirm_delete = bool(confirm)
 
     def _apply_window_flags(self, pinned: bool) -> None:
-        is_wayland = os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland"
-        base_type = Qt.WindowType.Window if is_wayland else Qt.WindowType.Tool
-        flags = base_type | Qt.WindowType.FramelessWindowHint
+        flags = Qt.WindowType.Window | Qt.WindowType.FramelessWindowHint
         if pinned:
             flags |= Qt.WindowType.WindowStaysOnTopHint
         was_visible = self.isVisible()
+        old_pos = self.pos()
         self.setWindowFlags(flags)
         if was_visible:
+            self.move(old_pos)
             self.show_passive()
 
     def show_passive(self) -> None:

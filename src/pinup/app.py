@@ -1,5 +1,6 @@
 """Main Qt6 application, system tray controller, and IPC bridge for PinUp."""
 
+import os
 from pathlib import Path
 import queue
 import sys
@@ -70,10 +71,17 @@ def load_app_icon() -> QtGui.QIcon:
     return _build_fallback_tray_icon()
 
 
+def _configure_qt_platform() -> None:
+    """Prefer XWayland (xcb) when DISPLAY is present for native Always-on-Top and positioning."""
+    if not os.environ.get("QT_QPA_PLATFORM") and os.environ.get("DISPLAY"):
+        os.environ["QT_QPA_PLATFORM"] = "xcb"
+
+
 class PinUpApp:
     """Coordinates sticky-note windows, persistence, tray icon, and live IPC."""
 
     def __init__(self, argv: list[str] | None = None) -> None:
+        _configure_qt_platform()
         self.qt_app = QtWidgets.QApplication(argv if argv is not None else sys.argv)
         self.qt_app.setApplicationName(APP_NAME)
         self.qt_app.setApplicationDisplayName(APP_NAME)
@@ -146,7 +154,9 @@ class PinUpApp:
         note_id: str | None = None,
         delay_ms: int = 200,
     ) -> None:
-        """Apply KWin keepAbove asynchronously after Wayland maps the window."""
+        """Apply KWin keepAbove asynchronously when running under native Wayland."""
+        if not self.qt_app.platformName().lower().startswith("wayland"):
+            return
 
         def _dispatch() -> None:
             threading.Thread(

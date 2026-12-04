@@ -14,11 +14,7 @@ KWIN_RULE_SECTION = "pinup-always-on-top"
 KWIN_RULE_PROPERTIES: dict[str, str] = {
     "Description": "PinUp Sticky Notes",
     "above": "true",
-    "aboverule": "3",
-    "skiptaskbar": "true",
-    "skiptaskbarrule": "2",
-    "skipswitcher": "true",
-    "skipswitcherrule": "2",
+    "aboverule": "2",
     "title": "PinUp - ",
     "titlematch": "2",
     "types": "1",
@@ -277,8 +273,6 @@ def apply_keep_above_dbus(
         "  var w = wins[i];\n"
         f"  if ({condition}) {{\n"
         f"    w.keepAbove = {val};\n"
-        "    w.skipTaskbar = true;\n"
-        "    w.skipSwitcher = true;\n"
         "  }\n"
         "}\n"
     )

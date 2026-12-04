@@ -83,13 +83,15 @@ Si ejecutas `pinup` sin argumentos, se inicia la interfaz gráfica con tus post-
 
 ## Soporte para KDE Plasma 6 (Wayland)
 
-En Wayland, el compositor (KWin) restringe por seguridad que las aplicaciones decidan por sí solas quedarse por encima de todas las ventanas. Para lograr el comportamiento clásico de post-it sin que interfiera con tus ventanas:
+En sesiones Wayland, **PinUp** utiliza automáticamente XWayland (`QT_QPA_PLATFORM=xcb` cuando `DISPLAY` está disponible) para que `Always on Top`, el posicionamiento exacto `(x, y)` y la visibilidad en la barra de tareas funcionen de forma nativa e inmediata sin configuración extra.
+
+Si prefieres ejecutarlo en modo Wayland puro (`QT_QPA_PLATFORM=wayland pinup`), puedes añadir opcionalmente la regla de KWin para forzar *siempre encima*:
 
 ```bash
 pinup kwin-setup --apply
 ```
 
-Esto añade una regla limpia e idempotente en `~/.config/kwinrulesrc` para que las ventanas de PinUp se mantengan encima (`above=true`), no ocupen espacio en la barra de tareas (`skiptaskbar=true`) ni aparezcan en `Alt+Tab` (`skipswitcher=true`), y recarga KWin automáticamente. Puedes revertirlo en cualquier momento con `pinup kwin-setup --remove`.
+Esto añade una regla idempotente en `~/.config/kwinrulesrc` (`above=true`) y recarga KWin automáticamente. Puedes revertirlo en cualquier momento con `pinup kwin-setup --remove`.
 
 ---
 
