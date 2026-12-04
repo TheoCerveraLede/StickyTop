@@ -2,6 +2,7 @@
 
 import os
 import unittest
+from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -39,13 +40,23 @@ class StickyNoteWindowQtTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls._app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 
-    def test_initial_window_flags_include_frameless_tool_and_stays_on_top(self) -> None:
-        win = StickyNoteWindow(_sample_note(pinned=True))
-        flags = win.windowFlags()
-        self.assertTrue(bool(flags & Qt.WindowType.FramelessWindowHint))
-        self.assertTrue(bool(flags & Qt.WindowType.Tool))
-        self.assertTrue(bool(flags & Qt.WindowType.WindowStaysOnTopHint))
-        win.close()
+    def test_initial_window_flags_include_frameless_and_stays_on_top(self) -> None:
+        mask = Qt.WindowType.WindowType_Mask
+        with patch.dict(os.environ, {"XDG_SESSION_TYPE": "x11"}, clear=False):
+            win_x11 = StickyNoteWindow(_sample_note(pinned=True))
+            flags_x11 = win_x11.windowFlags()
+            self.assertTrue(bool(flags_x11 & Qt.WindowType.FramelessWindowHint))
+            self.assertEqual(flags_x11 & mask, Qt.WindowType.Tool)
+            self.assertTrue(bool(flags_x11 & Qt.WindowType.WindowStaysOnTopHint))
+            win_x11.close()
+
+        with patch.dict(os.environ, {"XDG_SESSION_TYPE": "wayland"}, clear=False):
+            win_wl = StickyNoteWindow(_sample_note(pinned=True))
+            flags_wl = win_wl.windowFlags()
+            self.assertTrue(bool(flags_wl & Qt.WindowType.FramelessWindowHint))
+            self.assertEqual(flags_wl & mask, Qt.WindowType.Window)
+            self.assertTrue(bool(flags_wl & Qt.WindowType.WindowStaysOnTopHint))
+            win_wl.close()
 
     def test_header_has_only_three_dots_menu_and_close_button(self) -> None:
         win = StickyNoteWindow(_sample_note(pinned=True))

@@ -14,13 +14,16 @@ KWIN_RULE_SECTION = "pinup-always-on-top"
 KWIN_RULE_PROPERTIES: dict[str, str] = {
     "Description": "PinUp Sticky Notes",
     "above": "true",
-    "aboverule": "2",
+    "aboverule": "3",
     "skiptaskbar": "true",
     "skiptaskbarrule": "2",
     "skipswitcher": "true",
     "skipswitcherrule": "2",
-    "wmclass": "pinup",
-    "wmclassmatch": "2",
+    "title": "PinUp - ",
+    "titlematch": "2",
+    "types": "1",
+    "wmclasscomplete": "false",
+    "wmclassmatch": "0",
 }
 
 
@@ -182,6 +185,72 @@ def reconfigure_kwin() -> bool:
     return False
 
 
+def parse_kwin_script_path(raw_output: str) -> str | None:
+    """Parse ``loadScript`` output from ``qdbus6`` or ``dbus-send`` into a D-Bus object path."""
+    text = raw_output.strip()
+    if not text:
+        return None
+
+    for token in text.split():
+        cleaned = token.strip('"')
+        if cleaned.startswith("/"):
+            return cleaned
+
+    for line in reversed(text.splitlines()):
+        tokens = line.strip().split()
+        if not tokens:
+            continue
+        candidate = tokens[-1].strip('"')
+        try:
+            script_id = int(candidate)
+        except ValueError:
+            continue
+        if script_id >= 0:
+            return f"/Scripting/Script{script_id}"
+        return None
+    return None
+
+
+def _run_dbus_method(
+    path: str,
+    member: str,
+    arg: str | None = None,
+    *,
+    capture: bool = False,
+) -> subprocess.CompletedProcess[str] | None:
+    """Invoke a D-Bus method on ``org.kde.KWin`` via ``qdbus6``, ``qdbus``, or ``dbus-send``."""
+    for binary in ("qdbus6", "qdbus"):
+        exe = shutil.which(binary)
+        if exe:
+            cmd = [exe, "org.kde.KWin", path, member]
+            if arg is not None:
+                cmd.append(arg)
+            return subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=2.5,
+                check=False,
+            )
+
+    dbus_send = shutil.which("dbus-send")
+    if dbus_send:
+        cmd = [dbus_send, "--session", "--dest=org.kde.KWin"]
+        if capture:
+            cmd.append("--print-reply")
+        cmd.extend([path, member])
+        if arg is not None:
+            cmd.append(f"string:{arg}")
+        return subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=2.5,
+            check=False,
+        )
+    return None
+
+
 def apply_keep_above_dbus(
     wm_class: str = "pinup",
     keep_above: bool = True,
@@ -189,10 +258,6 @@ def apply_keep_above_dbus(
 ) -> bool:
     """Best-effort Plasma 6 KWin script over D-Bus to toggle keepAbove for PinUp windows."""
     if not is_kde_wayland():
-        return False
-
-    dbus_send = shutil.which("dbus-send")
-    if not dbus_send:
         return False
 
     val = "true" if keep_above else "false"
@@ -204,7 +269,7 @@ def apply_keep_above_dbus(
         condition = (
             f'(w.resourceClass || "").toLowerCase().indexOf("{escaped_class}") !== -1 || '
             '(w.desktopFileName || "").toLowerCase().indexOf("pinup") !== -1 || '
-            '(w.caption || "").indexOf("PinUp") === 0'
+            '(w.caption || "").indexOf("PinUp - ") === 0'
         )
     script_body = (
         "var wins = workspace.windowList();\n"
@@ -224,44 +289,22 @@ def apply_keep_above_dbus(
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(script_body)
 
-        load_proc = subprocess.run(
-            [
-                dbus_send,
-                "--print-reply",
-                "--dest=org.kde.KWin",
-                "/Scripting",
-                "org.kde.kwin.Scripting.loadScript",
-                f"string:{tmp_path}",
-            ],
-            capture_output=True,
-            text=True,
-            timeout=2.5,
-            check=False,
+        load_proc = _run_dbus_method(
+            "/Scripting",
+            "org.kde.kwin.Scripting.loadScript",
+            tmp_path,
+            capture=True,
         )
-        if load_proc.returncode != 0:
+        if load_proc is None or load_proc.returncode != 0:
             return False
 
-        obj_path = ""
-        for token in load_proc.stdout.split():
-            cleaned = token.strip('"')
-            if cleaned.startswith("/"):
-                obj_path = cleaned
+        obj_path = parse_kwin_script_path(load_proc.stdout)
         if not obj_path:
             return False
 
-        subprocess.run(
-            [dbus_send, "--dest=org.kde.KWin", obj_path, "org.kde.kwin.Script.run"],
-            capture_output=True,
-            timeout=2.5,
-            check=False,
-        )
-        subprocess.run(
-            [dbus_send, "--dest=org.kde.KWin", obj_path, "org.kde.kwin.Script.stop"],
-            capture_output=True,
-            timeout=2.5,
-            check=False,
-        )
-        return True
+        run_proc = _run_dbus_method(obj_path, "org.kde.kwin.Script.run")
+        _run_dbus_method(obj_path, "org.kde.kwin.Script.stop")
+        return run_proc is not None and run_proc.returncode == 0
     except (OSError, subprocess.SubprocessError):
         return False
     finally:

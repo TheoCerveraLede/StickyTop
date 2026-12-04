@@ -161,6 +161,8 @@ class PinUpApp:
         notes = self.store.list_notes()
         if not notes:
             notes = [self.store.create_note(content=WELCOME_TEXT)]
+        elif not any(n.visible for n in notes):
+            notes = [self.store.update_metadata(n.id, visible=True) for n in notes]
 
         for note in notes:
             win = self._create_window_for_note(note)
@@ -168,10 +170,9 @@ class PinUpApp:
                 win.show_passive()
 
         for note in notes:
-            if note.visible:
-                self._schedule_kwin_keep_above(note.pinned, note_id=note.id, delay_ms=250)
-                if note.pinned:
-                    self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=750)
+            if note.visible and note.pinned:
+                self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=150)
+                self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=500)
         self._rebuild_tray_menu()
 
     def _on_window_new_note(self, _source_id: str) -> None:
@@ -188,7 +189,7 @@ class PinUpApp:
         try:
             updated = self.store.update_metadata(note_id, **fields)
             if "pinned" in fields:
-                self._schedule_kwin_keep_above(updated.pinned, note_id=note_id, delay_ms=100)
+                self._schedule_kwin_keep_above(updated.pinned, note_id=note_id, delay_ms=150)
         except NoteLookupError:
             pass
 
@@ -231,7 +232,8 @@ class PinUpApp:
         else:
             win.show_passive()
         if note.pinned:
-            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=200)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=150)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=500)
         self._rebuild_tray_menu()
         return note
 
@@ -245,7 +247,8 @@ class PinUpApp:
             win.show_passive()
         win.raise_()
         if note.pinned:
-            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=200)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=150)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=500)
         self._rebuild_tray_menu()
         return note
 
@@ -410,7 +413,7 @@ class PinUpApp:
             else:
                 win.hide()
             if "pinned" in meta_updates:
-                self._schedule_kwin_keep_above(note.pinned, note_id=note.id, delay_ms=100)
+                self._schedule_kwin_keep_above(note.pinned, note_id=note.id, delay_ms=150)
             self._rebuild_tray_menu()
             return {"ok": True, "note": note.to_dict()}
 
