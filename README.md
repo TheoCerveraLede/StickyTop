@@ -6,6 +6,8 @@
 
 Its philosophy is extreme simplicity: clean, single-color sticky notes that float above your desktop without interrupting windows behind them, storing every note as a plain, human-readable `.txt` file.
 
+![PinUp Sticky Notes](docs/screenshots/pinup-notes.png)
+
 ---
 
 ## Key Features

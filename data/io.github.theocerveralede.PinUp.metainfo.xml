@@ -30,6 +30,16 @@
   <launchable type="desktop-id">io.github.theocerveralede.PinUp.desktop</launchable>
   <url type="homepage">https://github.com/TheoCerveraLede/PinUp</url>
   <url type="bugtracker">https://github.com/TheoCerveraLede/PinUp/issues</url>
+  <branding>
+    <color type="primary" scheme_preference="light">#FFF49C</color>
+    <color type="primary" scheme_preference="dark">#5C4E0E</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Minimalist floating post-it sticky notes in multiple pastel colors</caption>
+      <image type="source" width="960" height="600">https://raw.githubusercontent.com/TheoCerveraLede/PinUp/v0.1.0/docs/screenshots/pinup-notes.png</image>
+    </screenshot>
+  </screenshots>
   <categories>
     <category>Utility</category>
     <category>Qt</category>
