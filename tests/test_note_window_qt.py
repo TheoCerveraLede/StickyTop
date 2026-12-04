@@ -128,6 +128,23 @@ class StickyNoteWindowQtTests(unittest.TestCase):
             Qt.Edge.RightEdge | Qt.Edge.BottomEdge,
         )
 
+    def test_uniform_color_and_hidden_scrollbars(self) -> None:
+        win = StickyNoteWindow(_sample_note(pinned=True))
+        self.assertEqual(
+            win._editor.verticalScrollBarPolicy(),
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+        )
+        self.assertEqual(
+            win._editor.horizontalScrollBarPolicy(),
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
+        )
+        qss = win.styleSheet()
+        self.assertIn("QFrame#NoteHeader", qss)
+        self.assertIn("background-color: transparent;", qss)
+        self.assertNotIn("border-bottom:", qss)
+        self.assertNotIn("#F5E26B", qss)
+        win.close()
+
 
 if __name__ == "__main__":
     unittest.main()

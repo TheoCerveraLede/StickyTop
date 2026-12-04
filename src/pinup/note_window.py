@@ -268,6 +268,8 @@ class StickyNoteWindow(QtWidgets.QWidget):
         self._editor = QtWidgets.QPlainTextEdit(self._container)
         self._editor.setObjectName("NoteEditor")
         self._editor.setFrameStyle(QtWidgets.QFrame.Shape.NoFrame)
+        self._editor.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._editor.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self._editor.setPlaceholderText("Write a quick note...")
         self._editor.setMouseTracking(True)
         self._editor.viewport().setMouseTracking(True)
@@ -453,10 +455,8 @@ class StickyNoteWindow(QtWidgets.QWidget):
                 border-radius: 6px;
             }}
             QFrame#NoteHeader {{
-                background-color: {palette.header};
-                border-top-left-radius: 5px;
-                border-top-right-radius: 5px;
-                border-bottom: 1px solid {palette.border};
+                background-color: transparent;
+                border: none;
             }}
             QToolButton {{
                 background: transparent;
@@ -474,7 +474,7 @@ class StickyNoteWindow(QtWidgets.QWidget):
                 background-color: {palette.bg};
                 color: {palette.text};
                 selection-background-color: {palette.border};
-                padding: 6px 8px;
+                padding: 2px 10px 6px 10px;
                 border: none;
             }}
             """
