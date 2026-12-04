@@ -19,7 +19,7 @@ KWIN_RULE_PROPERTIES: dict[str, str] = {
     "skiptaskbarrule": "2",
     "skipswitcher": "true",
     "skipswitcherrule": "2",
-    "wmclass": APP_ID.lower(),
+    "wmclass": "pinup",
     "wmclassmatch": "2",
 }
 
@@ -183,8 +183,9 @@ def reconfigure_kwin() -> bool:
 
 
 def apply_keep_above_dbus(
-    wm_class: str = APP_ID.lower(),
+    wm_class: str = "pinup",
     keep_above: bool = True,
+    note_id: str | None = None,
 ) -> bool:
     """Best-effort Plasma 6 KWin script over D-Bus to toggle keepAbove for PinUp windows."""
     if not is_kde_wayland():
@@ -195,13 +196,21 @@ def apply_keep_above_dbus(
         return False
 
     val = "true" if keep_above else "false"
-    escaped_class = wm_class.replace('"', "")
+    escaped_class = wm_class.replace('"', "").lower()
+    if note_id is not None:
+        target_caption = f"PinUp - {note_id}".replace('"', "")
+        condition = f'(w.caption || "") === "{target_caption}"'
+    else:
+        condition = (
+            f'(w.resourceClass || "").toLowerCase().indexOf("{escaped_class}") !== -1 || '
+            '(w.desktopFileName || "").toLowerCase().indexOf("pinup") !== -1 || '
+            '(w.caption || "").indexOf("PinUp") === 0'
+        )
     script_body = (
         "var wins = workspace.windowList();\n"
         "for (var i = 0; i < wins.length; ++i) {\n"
         "  var w = wins[i];\n"
-        f'  if ((w.resourceClass || "").toLowerCase().indexOf("{escaped_class}") !== -1 || '
-        '(w.desktopFileName || "").toLowerCase().indexOf("pinup") !== -1) {\n'
+        f"  if ({condition}) {{\n"
         f"    w.keepAbove = {val};\n"
         "    w.skipTaskbar = true;\n"
         "    w.skipSwitcher = true;\n"

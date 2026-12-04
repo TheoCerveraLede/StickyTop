@@ -19,9 +19,9 @@ Qt = QtCore.Qt
 WELCOME_TEXT = (
     "Welcome to PinUp!\n\n"
     "• Drag the top bar to move\n"
-    "• Click ● to change color\n"
-    "• Use Pin to keep above windows\n"
-    "• Notes are saved as .txt files"
+    "• Drag any border or corner to resize\n"
+    "• Click ⋯ for colors, font size, Always on Top & .txt export\n"
+    "• Notes are saved as plain .txt files"
 )
 
 
@@ -140,6 +140,23 @@ class PinUpApp:
             win.apply_note(note, update_geometry=False)
         return win
 
+    def _schedule_kwin_keep_above(
+        self,
+        keep_above: bool,
+        note_id: str | None = None,
+        delay_ms: int = 200,
+    ) -> None:
+        """Apply KWin keepAbove asynchronously after Wayland maps the window."""
+
+        def _dispatch() -> None:
+            threading.Thread(
+                target=apply_keep_above_dbus,
+                kwargs={"keep_above": keep_above, "note_id": note_id},
+                daemon=True,
+            ).start()
+
+        QtCore.QTimer.singleShot(delay_ms, _dispatch)
+
     def _load_initial_notes(self) -> None:
         notes = self.store.list_notes()
         if not notes:
@@ -150,8 +167,11 @@ class PinUpApp:
             if note.visible:
                 win.show_passive()
 
-        if any(n.visible and n.pinned for n in notes):
-            apply_keep_above_dbus(keep_above=True)
+        for note in notes:
+            if note.visible:
+                self._schedule_kwin_keep_above(note.pinned, note_id=note.id, delay_ms=250)
+                if note.pinned:
+                    self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=750)
         self._rebuild_tray_menu()
 
     def _on_window_new_note(self, _source_id: str) -> None:
@@ -168,7 +188,7 @@ class PinUpApp:
         try:
             updated = self.store.update_metadata(note_id, **fields)
             if "pinned" in fields:
-                apply_keep_above_dbus(keep_above=updated.pinned)
+                self._schedule_kwin_keep_above(updated.pinned, note_id=note_id, delay_ms=100)
         except NoteLookupError:
             pass
 
@@ -211,7 +231,7 @@ class PinUpApp:
         else:
             win.show_passive()
         if note.pinned:
-            apply_keep_above_dbus(keep_above=True)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=200)
         self._rebuild_tray_menu()
         return note
 
@@ -225,7 +245,7 @@ class PinUpApp:
             win.show_passive()
         win.raise_()
         if note.pinned:
-            apply_keep_above_dbus(keep_above=True)
+            self._schedule_kwin_keep_above(True, note_id=note.id, delay_ms=200)
         self._rebuild_tray_menu()
         return note
 
@@ -389,6 +409,8 @@ class PinUpApp:
                 win.show_passive()
             else:
                 win.hide()
+            if "pinned" in meta_updates:
+                self._schedule_kwin_keep_above(note.pinned, note_id=note.id, delay_ms=100)
             self._rebuild_tray_menu()
             return {"ok": True, "note": note.to_dict()}
 

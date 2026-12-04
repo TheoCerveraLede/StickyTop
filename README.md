@@ -64,6 +64,12 @@ Si ejecutas `pinup` sin argumentos, se inicia la interfaz gráfica con tus post-
 | `pinup kwin-setup [--apply \| --remove]` | Muestra o aplica la regla de KWin para mantener los post-its encima en Wayland. |
 | `pinup quit` | Cierra la instancia en ejecución limpiamente. |
 
+### Uso visual de cada Post-it
+
+- **Barra superior limpia:** solo muestra el botón de opciones (`⋯`) y el botón de cerrar/eliminar (`×`); puedes arrastrar cualquier espacio de la barra superior para mover la nota.
+- **Menú `⋯`:** agrupa todas las opciones (*New Note*, *Always on Top* activado por defecto, selector de 5 colores, tamaño de fuente, guardar como `.txt`, ocultar y eliminar).
+- **Redimensionable:** arrastra cualquiera de los bordes, las esquinas o el tirador inferior derecho.
+
 ### Atajos dentro de cada Post-it
 
 - `Ctrl + N`: Nueva nota

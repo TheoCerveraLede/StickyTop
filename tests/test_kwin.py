@@ -20,7 +20,7 @@ class KWinRuleTests(unittest.TestCase):
         self.assertIn("aboverule=2", text)
         self.assertIn("skiptaskbar=true", text)
         self.assertIn("skipswitcher=true", text)
-        self.assertIn("wmclass=io.github.theocerveralede.pinup", text)
+        self.assertIn("wmclass=pinup", text)
 
     def test_install_and_remove_preserves_existing_rules_idempotently(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
