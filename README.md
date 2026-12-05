@@ -15,8 +15,6 @@ Its philosophy is extreme simplicity: clean, single-color sticky notes that floa
 ### Coding with Temporary Notes (VS Code)
 Notes stay pinned right above your editor—even when you click back into VS Code to keep coding or switch files.
 
-![StickyTop over VS Code Demo](docs/screenshots/stickytop-vscode-demo.gif)
-
 ![StickyTop over VS Code Screenshot](docs/screenshots/vscode-stickytop.png)
 
 ### Reading & Annotating a Scientific Paper (Okular)
