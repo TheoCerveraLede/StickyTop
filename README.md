@@ -10,6 +10,24 @@ Its philosophy is extreme simplicity: clean, single-color sticky notes that floa
 
 ---
 
+## Screenshots & Live Demos
+
+### Coding with Temporary Notes (VS Code)
+Notes stay pinned right above your editor—even when you click back into VS Code to keep coding or switch files.
+
+![StickyTop over VS Code Demo](docs/screenshots/stickytop-vscode-demo.gif)
+
+![StickyTop over VS Code Screenshot](docs/screenshots/vscode-stickytop.png)
+
+### Reading & Annotating a Scientific Paper (Okular)
+Jot down equations and key takeaways while scrolling through PDFs without burying your notes behind the reader.
+
+![StickyTop over Scientific Paper Demo](docs/screenshots/stickytop-paper-demo.gif)
+
+![StickyTop over Scientific Paper Screenshot](docs/screenshots/paper-stickytop.png)
+
+---
+
 ## Key Features
 
 - **Real floating post-its:** Frameless, uniform single-color notes with hidden scrollbars, enabled **Always on Top** by default, and focus-on-click behavior so they never get in the way of background windows.
