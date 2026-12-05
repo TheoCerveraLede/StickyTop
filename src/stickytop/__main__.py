@@ -1,4 +1,4 @@
-"""Module entry point for ``python -m pinup``."""
+"""Module entry point for ``python -m stickytop``."""
 
 import sys
 

@@ -41,14 +41,14 @@ jobs:
           sudo apt-get install -y --no-install-recommends appstream desktop-file-utils
 
       - name: Validate AppStream metainfo
-        run: appstreamcli validate --no-net data/io.github.theocerveralede.PinUp.metainfo.xml
+        run: appstreamcli validate --no-net data/io.github.theocerveralede.StickyTop.metainfo.xml
 
       - name: Validate desktop entry
-        run: desktop-file-validate data/io.github.theocerveralede.PinUp.desktop
+        run: desktop-file-validate data/io.github.theocerveralede.StickyTop.desktop
 
       - name: Validate Flatpak manifest JSON and SVG icon XML
         run: |
-          python3 -c "import json, xml.etree.ElementTree as ET; json.load(open('flatpak/io.github.theocerveralede.PinUp.json')); ET.parse('data/icons/io.github.theocerveralede.PinUp.svg')"
+          python3 -c "import json, xml.etree.ElementTree as ET; json.load(open('flatpak/io.github.theocerveralede.StickyTop.json')); ET.parse('data/icons/io.github.theocerveralede.StickyTop.svg')"
 
   tests:
     name: Unit & offscreen Qt6 tests (Python ${{ matrix.python-version }})
@@ -71,7 +71,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Install PinUp and dependencies
+      - name: Install StickyTop and dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e .

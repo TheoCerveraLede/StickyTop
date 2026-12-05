@@ -9,12 +9,12 @@ from pathlib import Path
 
 from .config import _atomic_write_text
 
-KWIN_RULE_SECTION = "pinup-always-on-top"
+KWIN_RULE_SECTION = "stickytop-always-on-top"
 KWIN_RULE_PROPERTIES: dict[str, str] = {
-    "Description": "PinUp Sticky Notes",
+    "Description": "StickyTop Sticky Notes",
     "above": "true",
     "aboverule": "2",
-    "title": "PinUp - ",
+    "title": "StickyTop - ",
     "titlematch": "2",
     "types": "1",
     "wmclasscomplete": "false",
@@ -37,7 +37,7 @@ def get_kwin_rules_path() -> Path:
 
 
 def generate_kwin_rule_section() -> str:
-    """Return the INI section text for the PinUp KWin window rule."""
+    """Return the INI section text for the StickyTop KWin window rule."""
     lines = [f"[{KWIN_RULE_SECTION}]"]
     for key, value in KWIN_RULE_PROPERTIES.items():
         lines.append(f"{key}={value}")
@@ -71,7 +71,7 @@ def install_kwin_rule(
     *,
     reconfigure: bool = True,
 ) -> tuple[Path, bool]:
-    """Idempotently install the PinUp rule in ``kwinrulesrc``.
+    """Idempotently install the StickyTop rule in ``kwinrulesrc``.
 
     Returns ``(rules_path, reconfigured_ok)``.
     """
@@ -109,7 +109,7 @@ def remove_kwin_rule(
     *,
     reconfigure: bool = True,
 ) -> tuple[Path, bool]:
-    """Remove the PinUp rule from ``kwinrulesrc`` if present."""
+    """Remove the StickyTop rule from ``kwinrulesrc`` if present."""
     target = Path(rules_path) if rules_path is not None else get_kwin_rules_path()
     if not target.exists():
         return target, False
@@ -247,24 +247,24 @@ def _run_dbus_method(
 
 
 def apply_keep_above_dbus(
-    wm_class: str = "pinup",
+    wm_class: str = "stickytop",
     keep_above: bool = True,
     note_id: str | None = None,
 ) -> bool:
-    """Best-effort Plasma 6 KWin script over D-Bus to toggle keepAbove for PinUp windows."""
+    """Best-effort Plasma 6 KWin script over D-Bus to toggle keepAbove for StickyTop windows."""
     if not is_kde_wayland():
         return False
 
     val = "true" if keep_above else "false"
     escaped_class = wm_class.replace('"', "").lower()
     if note_id is not None:
-        target_caption = f"PinUp - {note_id}".replace('"', "")
+        target_caption = f"StickyTop - {note_id}".replace('"', "")
         condition = f'(w.caption || "") === "{target_caption}"'
     else:
         condition = (
             f'(w.resourceClass || "").toLowerCase().indexOf("{escaped_class}") !== -1 || '
-            '(w.desktopFileName || "").toLowerCase().indexOf("pinup") !== -1 || '
-            '(w.caption || "").indexOf("PinUp - ") === 0'
+            '(w.desktopFileName || "").toLowerCase().indexOf("stickytop") !== -1 || '
+            '(w.caption || "").indexOf("StickyTop - ") === 0'
         )
     script_body = (
         "var wins = workspace.windowList();\n"
@@ -278,7 +278,7 @@ def apply_keep_above_dbus(
 
     tmp_path: str | None = None
     try:
-        fd, tmp_path = tempfile.mkstemp(prefix="pinup_kwin_", suffix=".js")
+        fd, tmp_path = tempfile.mkstemp(prefix="stickytop_kwin_", suffix=".js")
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(script_body)
 

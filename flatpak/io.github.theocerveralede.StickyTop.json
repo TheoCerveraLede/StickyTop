@@ -1,11 +1,11 @@
 {
-  "id": "io.github.theocerveralede.PinUp",
+  "id": "io.github.theocerveralede.StickyTop",
   "runtime": "org.kde.Platform",
   "runtime-version": "6.11",
   "sdk": "org.kde.Sdk",
   "base": "io.qt.PySide.BaseApp",
   "base-version": "6.11",
-  "command": "pinup",
+  "command": "stickytop",
   "finish-args": [
     "--share=ipc",
     "--socket=x11",
@@ -22,18 +22,18 @@
   },
   "modules": [
     {
-      "name": "pinup",
+      "name": "stickytop",
       "buildsystem": "simple",
       "build-commands": [
         "pip3 install --no-build-isolation --no-deps --prefix=/app .",
-        "install -Dm644 data/io.github.theocerveralede.PinUp.desktop /app/share/applications/io.github.theocerveralede.PinUp.desktop",
-        "install -Dm644 data/io.github.theocerveralede.PinUp.metainfo.xml /app/share/metainfo/io.github.theocerveralede.PinUp.metainfo.xml",
-        "install -Dm644 data/icons/io.github.theocerveralede.PinUp.svg /app/share/icons/hicolor/scalable/apps/io.github.theocerveralede.PinUp.svg"
+        "install -Dm644 data/io.github.theocerveralede.StickyTop.desktop /app/share/applications/io.github.theocerveralede.StickyTop.desktop",
+        "install -Dm644 data/io.github.theocerveralede.StickyTop.metainfo.xml /app/share/metainfo/io.github.theocerveralede.StickyTop.metainfo.xml",
+        "install -Dm644 data/icons/io.github.theocerveralede.StickyTop.svg /app/share/icons/hicolor/scalable/apps/io.github.theocerveralede.StickyTop.svg"
       ],
       "sources": [
         {
           "type": "git",
-          "url": "https://github.com/TheoCerveraLede/PinUp.git",
+          "url": "https://github.com/TheoCerveraLede/StickyTop.git",
           "tag": "v0.1.0",
           "commit": "293e93f31ed87b887749a5c778e02aff62926382"
         }

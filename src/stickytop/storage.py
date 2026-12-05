@@ -1,4 +1,4 @@
-"""Plain .txt note storage and JSON metadata persistence for PinUp."""
+"""Plain .txt note storage and JSON metadata persistence for StickyTop."""
 
 import json
 import threading
@@ -34,7 +34,7 @@ def _utc_now_iso() -> str:
 
 @dataclass
 class Note:
-    """In-memory representation of a PinUp sticky note."""
+    """In-memory representation of a StickyTop sticky note."""
 
     id: str
     content: str

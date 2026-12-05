@@ -1,15 +1,15 @@
 [Desktop Entry]
 Type=Application
-Name=PinUp
+Name=StickyTop
 GenericName=Sticky Notes
 GenericName[es]=Notas adhesivas
 Comment=Minimalist floating post-it sticky notes for KDE Plasma
 Comment[es]=Notas adhesivas flotantes minimalistas tipo post-it para KDE Plasma
-Exec=pinup
-Icon=io.github.theocerveralede.PinUp
+Exec=stickytop
+Icon=io.github.theocerveralede.StickyTop
 Terminal=false
 Categories=Utility;Qt;
 Keywords=notes;sticky;post-it;todo;
 Keywords[es]=notas;adhesivas;post-it;recordatorios;
 StartupNotify=false
-StartupWMClass=io.github.theocerveralede.PinUp
+StartupWMClass=io.github.theocerveralede.StickyTop

@@ -1,4 +1,4 @@
-"""XDG-compliant user configuration management for PinUp."""
+"""XDG-compliant user configuration management for StickyTop."""
 
 import json
 import os
@@ -38,17 +38,17 @@ class AppConfig:
 
 
 def get_config_dir() -> Path:
-    """Return ``$XDG_CONFIG_HOME/pinup`` (default ``~/.config/pinup``)."""
+    """Return ``$XDG_CONFIG_HOME/stickytop`` (default ``~/.config/stickytop``)."""
     base = os.environ.get("XDG_CONFIG_HOME")
     root = Path(base) if base else Path.home() / ".config"
-    return root / "pinup"
+    return root / "stickytop"
 
 
 def get_data_dir() -> Path:
-    """Return ``$XDG_DATA_HOME/pinup`` (default ``~/.local/share/pinup``)."""
+    """Return ``$XDG_DATA_HOME/stickytop`` (default ``~/.local/share/stickytop``)."""
     base = os.environ.get("XDG_DATA_HOME")
     root = Path(base) if base else Path.home() / ".local" / "share"
-    return root / "pinup"
+    return root / "stickytop"
 
 
 def get_config_path() -> Path:

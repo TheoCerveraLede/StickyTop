@@ -1,4 +1,4 @@
-"""Color palettes and font size constants for PinUp sticky notes."""
+"""Color palettes and font size constants for StickyTop sticky notes."""
 
 from dataclasses import dataclass
 

@@ -1,4 +1,4 @@
-"""Tests for PinUp Unix domain socket IPC server and client."""
+"""Tests for StickyTop Unix domain socket IPC server and client."""
 
 import shutil
 import socket
@@ -6,13 +6,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pinup.ipc import IPCServer, is_daemon_running, send_command
+from stickytop.ipc import IPCServer, is_daemon_running, send_command
 
 
 class IPCTests(unittest.TestCase):
     def setUp(self) -> None:
         # Keep socket paths short to stay well under Linux AF_UNIX 108-byte limit.
-        self._tmp_dir = Path(tempfile.mkdtemp(prefix="pinup_"))
+        self._tmp_dir = Path(tempfile.mkdtemp(prefix="stickytop_"))
         self.sock_path = self._tmp_dir / "p.sock"
 
     def tearDown(self) -> None:

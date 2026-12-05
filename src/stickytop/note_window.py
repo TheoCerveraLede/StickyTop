@@ -1,4 +1,4 @@
-"""Floating frameless sticky-note window widget for PinUp."""
+"""Floating frameless sticky-note window widget for StickyTop."""
 
 from pathlib import Path
 
@@ -204,9 +204,9 @@ class StickyNoteWindow(QtWidgets.QWidget):
         self._resize_start_pos = QtCore.QPoint()
         self._resize_start_geom = QtCore.QRect()
 
-        self.setObjectName("PinUpNote")
+        self.setObjectName("StickyTopNote")
         self.setMinimumSize(180, 150)
-        self.setWindowTitle(f"PinUp - {note.id}")
+        self.setWindowTitle(f"StickyTop - {note.id}")
         self.setMouseTracking(True)
 
         self._save_timer = QtCore.QTimer(self)
@@ -600,7 +600,7 @@ class StickyNoteWindow(QtWidgets.QWidget):
 
     def _on_export_clicked(self) -> None:
         self.flush_pending_saves()
-        default_name = str(Path.home() / f"pinup-{self.note_id}.txt")
+        default_name = str(Path.home() / f"stickytop-{self.note_id}.txt")
         dest, _ = QtWidgets.QFileDialog.getSaveFileName(
             self,
             "Export Note as Plain Text",

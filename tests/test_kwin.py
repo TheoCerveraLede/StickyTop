@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pinup.kwin import (
+from stickytop.kwin import (
     KWIN_RULE_SECTION,
     apply_keep_above_dbus,
     generate_kwin_rule_section,
@@ -25,7 +25,7 @@ class KWinRuleTests(unittest.TestCase):
         self.assertIn("aboverule=2", text)
         self.assertNotIn("skiptaskbar", text)
         self.assertNotIn("skipswitcher", text)
-        self.assertIn("title=PinUp - ", text)
+        self.assertIn("title=StickyTop - ", text)
         self.assertIn("titlematch=2", text)
         self.assertIn("types=1", text)
 
@@ -44,7 +44,7 @@ class KWinRuleTests(unittest.TestCase):
 
             content = rules_path.read_text(encoding="utf-8")
             self.assertIn("count=2", content)
-            self.assertIn("rules=custom-rule,pinup-always-on-top", content)
+            self.assertIn("rules=custom-rule,stickytop-always-on-top", content)
             self.assertIn("[custom-rule]", content)
             self.assertIn(f"[{KWIN_RULE_SECTION}]", content)
 
@@ -89,10 +89,10 @@ class KWinRuleTests(unittest.TestCase):
                 clear=False,
             ),
             patch(
-                "pinup.kwin.shutil.which",
+                "stickytop.kwin.shutil.which",
                 side_effect=lambda name: "/usr/bin/qdbus6" if name == "qdbus6" else None,
             ),
-            patch("pinup.kwin.subprocess.run", side_effect=fake_run),
+            patch("stickytop.kwin.subprocess.run", side_effect=fake_run),
         ):
             ok = apply_keep_above_dbus(keep_above=True, note_id="abcd1234")
 

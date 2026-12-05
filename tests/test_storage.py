@@ -1,11 +1,11 @@
-"""Tests for PinUp plain .txt note storage and state.json metadata."""
+"""Tests for StickyTop plain .txt note storage and state.json metadata."""
 
 import tempfile
 import unittest
 from pathlib import Path
 
-from pinup.config import AppConfig
-from pinup.storage import NoteLookupError, NoteStore
+from stickytop.config import AppConfig
+from stickytop.storage import NoteLookupError, NoteStore
 
 
 class NoteStoreTests(unittest.TestCase):

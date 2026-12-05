@@ -1,4 +1,4 @@
-"""Tests for PinUp color palettes and XDG configuration persistence."""
+"""Tests for StickyTop color palettes and XDG configuration persistence."""
 
 import json
 import os
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pinup.colors import (
+from stickytop.colors import (
     COLOR_ORDER,
     DEFAULT_COLOR,
     FONT_SIZE_PRESETS,
@@ -20,7 +20,7 @@ from pinup.colors import (
     next_color,
     normalize_color,
 )
-from pinup.config import (
+from stickytop.config import (
     MIN_HEIGHT,
     MIN_WIDTH,
     AppConfig,
@@ -65,8 +65,8 @@ class ConfigTests(unittest.TestCase):
                 "XDG_DATA_HOME": f"{tmp}/data",
             }
             with patch.dict(os.environ, env, clear=False):
-                self.assertEqual(get_config_dir(), Path(tmp) / "cfg" / "pinup")
-                self.assertEqual(get_data_dir(), Path(tmp) / "data" / "pinup")
+                self.assertEqual(get_config_dir(), Path(tmp) / "cfg" / "stickytop")
+                self.assertEqual(get_data_dir(), Path(tmp) / "data" / "stickytop")
 
     def test_load_missing_and_corrupt_config_returns_defaults(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -78,7 +78,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_save_and_reload_normalizes_values(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            cfg_path = Path(tmp) / "pinup" / "config.json"
+            cfg_path = Path(tmp) / "stickytop" / "config.json"
             dirty = AppConfig(
                 default_color="GREEN",
                 default_font_size=100,

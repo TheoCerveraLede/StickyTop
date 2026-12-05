@@ -7,10 +7,10 @@ from unittest.mock import patch
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 try:
-    from pinup.app import _configure_qt_platform
-    from pinup.note_window import StickyNoteWindow, hit_test_resize_edges
-    from pinup.qt_compat import QtCore, QtWidgets
-    from pinup.storage import Note
+    from stickytop.app import _configure_qt_platform
+    from stickytop.note_window import StickyNoteWindow, hit_test_resize_edges
+    from stickytop.qt_compat import QtCore, QtWidgets
+    from stickytop.storage import Note
 
     QT_AVAILABLE = True
     Qt = QtCore.Qt

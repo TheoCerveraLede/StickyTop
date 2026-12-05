@@ -1,4 +1,4 @@
-"""Command-line interface for PinUp sticky notes."""
+"""Command-line interface for StickyTop sticky notes."""
 
 import argparse
 import json
@@ -69,14 +69,14 @@ def _format_note_row(note: Note | dict, detailed: bool = False) -> str:
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="pinup",
+        prog="stickytop",
         description=f"{APP_NAME} — Minimalist floating post-it sticky notes for KDE Plasma.",
     )
     parser.add_argument("--version", action="version", version=f"{APP_NAME} {__version__}")
     sub = parser.add_subparsers(dest="command")
 
     # gui
-    sub.add_parser("gui", help="Launch the PinUp GUI (default when no command is given).")
+    sub.add_parser("gui", help="Launch the StickyTop GUI (default when no command is given).")
 
     # new
     p_new = sub.add_parser("new", help="Create a new sticky note.")
@@ -128,7 +128,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_save.add_argument(
         "dest",
         nargs="?",
-        help="Destination .txt path (default: ./pinup-<id>.txt).",
+        help="Destination .txt path (default: ./stickytop-<id>.txt).",
     )
 
     # delete
@@ -137,7 +137,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_del.add_argument("--all", action="store_true", help="Delete every note.")
 
     # config
-    p_cfg = sub.add_parser("config", help="View or update default PinUp settings.")
+    p_cfg = sub.add_parser("config", help="View or update default StickyTop settings.")
     p_cfg.add_argument("--color", choices=COLOR_ORDER, help="Default color for new notes.")
     p_cfg.add_argument("--font-size", type=_font_size_type, help="Default font size (9-32).")
     p_cfg.add_argument(
@@ -154,7 +154,7 @@ def _build_parser() -> argparse.ArgumentParser:
     kwin_group.add_argument("--remove", action="store_true", help="Remove rule from kwinrulesrc.")
 
     # quit
-    sub.add_parser("quit", help="Stop the running PinUp GUI daemon.")
+    sub.add_parser("quit", help="Stop the running StickyTop GUI daemon.")
 
     return parser
 
@@ -163,7 +163,7 @@ def _cmd_gui() -> int:
     if is_daemon_running():
         resp = send_command({"cmd": "show", "id": "all"})
         if not resp.get("ok"):
-            print(f"Error: {resp.get('error', 'Failed to contact PinUp.')}", file=sys.stderr)
+            print(f"Error: {resp.get('error', 'Failed to contact StickyTop.')}", file=sys.stderr)
             return 1
         return 0
     from .app import run_gui
@@ -318,7 +318,7 @@ def _cmd_edit(args: argparse.Namespace) -> int:
 def _cmd_save(args: argparse.Namespace) -> int:
     store = NoteStore()
     resolved = store.resolve_id(args.id)
-    dest = Path(args.dest) if args.dest else Path.cwd() / f"pinup-{resolved}.txt"
+    dest = Path(args.dest) if args.dest else Path.cwd() / f"stickytop-{resolved}.txt"
 
     if is_daemon_running():
         resp = send_command({"cmd": "save", "id": resolved, "dest": str(dest)})
@@ -390,35 +390,35 @@ def _cmd_kwin_setup(args: argparse.Namespace) -> int:
             if reconfigured
             else "(run KWin reconfigure or re-login if needed)"
         )
-        print(f"Installed PinUp KWin rule in {path} {status}.")
+        print(f"Installed StickyTop KWin rule in {path} {status}.")
         return 0
 
     if args.remove:
         path, reconfigured = remove_kwin_rule()
         status = "and KWin reconfigured" if reconfigured else ""
-        print(f"Removed PinUp KWin rule from {path} {status}".strip() + ".")
+        print(f"Removed StickyTop KWin rule from {path} {status}".strip() + ".")
         return 0
 
     print(f"Target KWin rules file: {get_kwin_rules_path()}\n")
     print(generate_kwin_rule_section())
-    print("Run `pinup kwin-setup --apply` to install automatically, or `--remove` to undo.")
+    print("Run `stickytop kwin-setup --apply` to install automatically, or `--remove` to undo.")
     return 0
 
 
 def _cmd_quit() -> int:
     if not is_daemon_running():
-        print("PinUp is not running.")
+        print("StickyTop is not running.")
         return 0
     resp = send_command({"cmd": "quit"})
     if not resp.get("ok"):
-        print(f"Error: {resp.get('error', 'Failed to stop PinUp.')}", file=sys.stderr)
+        print(f"Error: {resp.get('error', 'Failed to stop StickyTop.')}", file=sys.stderr)
         return 1
-    print("Stopped PinUp.")
+    print("Stopped StickyTop.")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Parse arguments and execute the requested PinUp command."""
+    """Parse arguments and execute the requested StickyTop command."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 

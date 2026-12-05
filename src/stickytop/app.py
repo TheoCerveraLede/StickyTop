@@ -1,4 +1,4 @@
-"""Main Qt6 application, system tray controller, and IPC bridge for PinUp."""
+"""Main Qt6 application, system tray controller, and IPC bridge for StickyTop."""
 
 import os
 import queue
@@ -18,7 +18,7 @@ from .storage import Note, NoteLookupError, NoteStore
 Qt = QtCore.Qt
 
 WELCOME_TEXT = (
-    "Welcome to PinUp!\n\n"
+    "Welcome to StickyTop!\n\n"
     "• Drag the top bar to move\n"
     "• Drag any border or corner to resize\n"
     "• Click ⋯ for colors, font size, Always on Top & .txt export\n"
@@ -77,7 +77,7 @@ def _configure_qt_platform() -> None:
         os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 
-class PinUpApp:
+class StickyTopApp:
     """Coordinates sticky-note windows, persistence, tray icon, and live IPC."""
 
     def __init__(self, argv: list[str] | None = None) -> None:
@@ -358,7 +358,7 @@ class PinUpApp:
         act_folder.triggered.connect(self._open_notes_folder)
 
         self._tray_menu.addSeparator()
-        act_quit = self._tray_menu.addAction("Quit PinUp")
+        act_quit = self._tray_menu.addAction("Quit StickyTop")
         act_quit.triggered.connect(self.quit)
 
         self._tray.setToolTip(f"{APP_NAME} ({len(notes)} notes)")
@@ -482,6 +482,6 @@ class PinUpApp:
 
 
 def run_gui(argv: list[str] | None = None) -> int:
-    """Entry point to start the PinUp Qt6 GUI daemon."""
-    app = PinUpApp(argv)
+    """Entry point to start the StickyTop Qt6 GUI daemon."""
+    app = StickyTopApp(argv)
     return app.run()

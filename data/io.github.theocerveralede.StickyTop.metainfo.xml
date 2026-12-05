@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.theocerveralede.PinUp</id>
-  <name>PinUp</name>
+  <id>io.github.theocerveralede.StickyTop</id>
+  <name>StickyTop</name>
   <summary>Minimalist floating post-it sticky notes</summary>
   <summary xml:lang="es">Notas adhesivas flotantes minimalistas tipo post-it</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -11,12 +11,12 @@
   </developer>
   <description>
     <p>
-      PinUp is a lightweight, open-source sticky notes app designed for KDE Plasma and Linux desktops.
+      StickyTop is a lightweight, open-source sticky notes app designed for KDE Plasma and Linux desktops.
       Create clean floating post-it windows that stay above your workspace without interrupting windows behind them,
       customize their color and font size, and store every note as a plain UTF-8 text file.
     </p>
     <p xml:lang="es">
-      PinUp es una aplicación ligera y de código abierto para tomar notas tipo post-it diseñada para KDE Plasma y Linux.
+      StickyTop es una aplicación ligera y de código abierto para tomar notas tipo post-it diseñada para KDE Plasma y Linux.
       Crea recuadros flotantes que pueden mantenerse siempre encima sin molestar a las ventanas que tienen detrás,
       elige entre 5 colores pastel, ajusta el tamaño de fuente y guarda cada nota en archivos .txt planos.
     </p>
@@ -27,9 +27,9 @@
       <li>Full CLI and live IPC commands (new, list, show, hide, toggle, save, delete)</li>
     </ul>
   </description>
-  <launchable type="desktop-id">io.github.theocerveralede.PinUp.desktop</launchable>
-  <url type="homepage">https://github.com/TheoCerveraLede/PinUp</url>
-  <url type="bugtracker">https://github.com/TheoCerveraLede/PinUp/issues</url>
+  <launchable type="desktop-id">io.github.theocerveralede.StickyTop.desktop</launchable>
+  <url type="homepage">https://github.com/TheoCerveraLede/StickyTop</url>
+  <url type="bugtracker">https://github.com/TheoCerveraLede/StickyTop/issues</url>
   <branding>
     <color type="primary" scheme_preference="light">#FFF49C</color>
     <color type="primary" scheme_preference="dark">#5C4E0E</color>
@@ -37,7 +37,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>Minimalist floating post-it sticky notes in multiple pastel colors</caption>
-      <image type="source" width="960" height="600">https://raw.githubusercontent.com/TheoCerveraLede/PinUp/v0.1.0/docs/screenshots/pinup-notes.png</image>
+      <image type="source" width="960" height="600">https://raw.githubusercontent.com/TheoCerveraLede/StickyTop/v0.1.0/docs/screenshots/stickytop-notes.png</image>
     </screenshot>
   </screenshots>
   <categories>
@@ -45,7 +45,7 @@
     <category>Qt</category>
   </categories>
   <provides>
-    <binary>pinup</binary>
+    <binary>stickytop</binary>
   </provides>
   <content_rating type="oars-1.1" />
   <releases>

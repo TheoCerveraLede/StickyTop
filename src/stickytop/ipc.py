@@ -1,4 +1,4 @@
-"""Unix domain socket IPC for live communication between PinUp CLI and GUI."""
+"""Unix domain socket IPC for live communication between StickyTop CLI and GUI."""
 
 import json
 import os
@@ -12,8 +12,8 @@ def get_socket_path() -> Path:
     """Return the runtime Unix socket path for the current user."""
     runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
     if runtime_dir:
-        return Path(runtime_dir) / "pinup.sock"
-    return Path(f"/tmp/pinup-{os.getuid()}.sock")
+        return Path(runtime_dir) / "stickytop.sock"
+    return Path(f"/tmp/stickytop-{os.getuid()}.sock")
 
 
 def _probe_socket(sock_path: Path, timeout: float = 0.4) -> bool:
@@ -35,7 +35,7 @@ def send_command(
     sock_path: Path | None = None,
     timeout: float = 2.5,
 ) -> dict:
-    """Send a JSON command to a running PinUp daemon and return its parsed response."""
+    """Send a JSON command to a running StickyTop daemon and return its parsed response."""
     target = Path(sock_path) if sock_path is not None else get_socket_path()
     client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     client.settimeout(timeout)
@@ -54,7 +54,7 @@ def send_command(
                 break
         line = b"".join(chunks).split(b"\n", 1)[0].decode("utf-8")
         if not line:
-            return {"ok": False, "error": "Empty response from PinUp daemon."}
+            return {"ok": False, "error": "Empty response from StickyTop daemon."}
         response = json.loads(line)
         if isinstance(response, dict):
             return response
@@ -64,7 +64,7 @@ def send_command(
 
 
 def is_daemon_running(sock_path: Path | None = None) -> bool:
-    """Return True if a live PinUp IPC server responds at ``sock_path``."""
+    """Return True if a live StickyTop IPC server responds at ``sock_path``."""
     target = Path(sock_path) if sock_path is not None else get_socket_path()
     if not _probe_socket(target):
         return False
@@ -94,7 +94,7 @@ class IPCServer:
         self.sock_path.parent.mkdir(parents=True, exist_ok=True)
         if self.sock_path.exists():
             if _probe_socket(self.sock_path):
-                raise RuntimeError(f"PinUp IPC server already running at {self.sock_path}")
+                raise RuntimeError(f"StickyTop IPC server already running at {self.sock_path}")
             self.sock_path.unlink()
 
         srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -103,7 +103,7 @@ class IPCServer:
         srv.settimeout(0.25)
         self._sock = srv
         self._stop_event.clear()
-        self._thread = threading.Thread(target=self._serve_loop, name="pinup-ipc", daemon=True)
+        self._thread = threading.Thread(target=self._serve_loop, name="stickytop-ipc", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:

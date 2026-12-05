@@ -1,4 +1,4 @@
-"""End-to-end tests for the PinUp CLI in isolated XDG directories."""
+"""End-to-end tests for the StickyTop CLI in isolated XDG directories."""
 
 import contextlib
 import io
@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pinup.cli import main
+from stickytop.cli import main
 
 
 class CLITests(unittest.TestCase):
@@ -97,18 +97,18 @@ class CLITests(unittest.TestCase):
 
         code, out, _ = self._run_cli(["kwin-setup"])
         self.assertEqual(code, 0)
-        self.assertIn("[pinup-always-on-top]", out)
+        self.assertIn("[stickytop-always-on-top]", out)
 
-        with patch("pinup.kwin.reconfigure_kwin", return_value=False):
+        with patch("stickytop.kwin.reconfigure_kwin", return_value=False):
             code, out, _ = self._run_cli(["kwin-setup", "--apply"])
             self.assertEqual(code, 0)
             rules_file = self.base / "config" / "kwinrulesrc"
             self.assertTrue(rules_file.exists())
-            self.assertIn("pinup-always-on-top", rules_file.read_text(encoding="utf-8"))
+            self.assertIn("stickytop-always-on-top", rules_file.read_text(encoding="utf-8"))
 
             code, _, _ = self._run_cli(["kwin-setup", "--remove"])
             self.assertEqual(code, 0)
-            self.assertNotIn("pinup-always-on-top", rules_file.read_text(encoding="utf-8"))
+            self.assertNotIn("stickytop-always-on-top", rules_file.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
